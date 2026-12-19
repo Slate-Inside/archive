@@ -1,5 +1,5 @@
 # Sources of the rar format. Add new files here, never in the top CMakeLists.
-target_sources(raye-archive PRIVATE
+target_sources(slate-archive PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/register.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/common.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/crypt.cpp

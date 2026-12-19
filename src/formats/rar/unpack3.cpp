@@ -10,7 +10,7 @@
 
 #include <cstdlib>
 
-namespace raye::archive::detail::rar {
+namespace slate::archive::detail::rar {
 
 namespace {
 
@@ -669,4 +669,4 @@ std::unique_ptr<Decoder> make_rar3_decoder(std::uint64_t window)
     return std::make_unique<Rar3>(window);
 }
 
-} // namespace raye::archive::detail::rar
+} // namespace slate::archive::detail::rar

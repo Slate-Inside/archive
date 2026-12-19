@@ -5,7 +5,7 @@
 
 #include <cstring>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -161,4 +161,4 @@ std::array<std::uint8_t, 32> Blake2sp::final()
     return out;
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

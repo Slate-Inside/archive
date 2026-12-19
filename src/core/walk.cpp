@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "walk.h"
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
 #include <algorithm>
 #include <array>
@@ -10,7 +10,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-namespace raye::archive {
+namespace slate::archive {
 
 namespace {
 struct MName { Method m; const char *n; };
@@ -158,4 +158,4 @@ std::vector<PlanItem> walk_inputs(const std::vector<InputItem> &items, const Wri
 }
 
 } // namespace detail
-} // namespace raye::archive
+} // namespace slate::archive

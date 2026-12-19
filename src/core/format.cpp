@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-#include <raye/archive/format.h>
-#include <raye/archive/io.h>
+#include <slate/archive/format.h>
+#include <slate/archive/io.h>
 
 #include "driver.h"
 
@@ -11,7 +11,7 @@
 #include <cstring>
 #include <regex>
 
-namespace raye::archive {
+namespace slate::archive {
 
 namespace {
 struct Name { Format f; const char *name; };
@@ -202,4 +202,4 @@ VolumeSet find_volumes(const fs::path &any)
     return set;
 }
 
-} // namespace raye::archive
+} // namespace slate::archive

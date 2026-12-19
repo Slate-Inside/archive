@@ -6,7 +6,7 @@ fixtures=$2
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-"$cli" --version | grep -q '^raye-archive '
+"$cli" --version | grep -q '^slate-archive '
 "$cli" --help | grep -q 'Commands:'
 
 # A ZIP with no extension (the case Files refused) is still a ZIP.

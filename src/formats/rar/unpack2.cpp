@@ -5,7 +5,7 @@
 
 #include <cstdlib>
 
-namespace raye::archive::detail::rar {
+namespace slate::archive::detail::rar {
 
 namespace {
 
@@ -243,4 +243,4 @@ std::unique_ptr<Decoder> make_rar2_decoder(std::uint64_t window)
     return std::make_unique<Rar2>(window);
 }
 
-} // namespace raye::archive::detail::rar
+} // namespace slate::archive::detail::rar

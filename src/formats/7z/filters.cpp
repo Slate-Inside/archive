@@ -3,12 +3,12 @@
 
 #include "../../core/bytes.h"
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
 #include <algorithm>
 #include <cstring>
 
-namespace raye::archive::detail::filters {
+namespace slate::archive::detail::filters {
 
 namespace {
 
@@ -430,4 +430,4 @@ void Bcj2Encoder::finish()
     for (int i = 0; i < 5; ++i) shift_low();
 }
 
-} // namespace raye::archive::detail::filters
+} // namespace slate::archive::detail::filters

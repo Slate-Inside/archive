@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Detect, list, test and stream every entry of an archive held in memory.
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include <cstddef>
 #include <cstdint>
 
-using namespace raye::archive;
+using namespace slate::archive;
 
 extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t size)
 {

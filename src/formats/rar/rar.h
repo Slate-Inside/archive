@@ -7,7 +7,7 @@
 #include "../../core/context.h"
 #include "../../core/crypto.h"
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include <array>
 #include <cstdint>
@@ -17,7 +17,7 @@
 #include <string>
 #include <vector>
 
-namespace raye::archive::detail::rar {
+namespace slate::archive::detail::rar {
 
 struct Part {
     std::uint32_t volume = 0;
@@ -312,4 +312,4 @@ std::string utf16_to_utf8(const std::vector<std::uint16_t> &w);
 // Legacy 8-bit names: UTF-8 if valid, else code page 437.
 std::string legacy_name(std::string_view s);
 
-} // namespace raye::archive::detail::rar
+} // namespace slate::archive::detail::rar

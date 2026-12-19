@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-namespace raye::archive {
+namespace slate::archive {
 
 // Random-access input. read_at must be safe to call from several threads
 // at once (drivers decode independent entries in parallel).
@@ -76,4 +76,4 @@ std::unique_ptr<Sink> atomic_file_sink(const std::filesystem::path &path, unsign
 // the names follow the 7-Zip convention.
 std::unique_ptr<Sink> volume_sink(const std::filesystem::path &path, std::uint64_t volume_size);
 
-} // namespace raye::archive
+} // namespace slate::archive

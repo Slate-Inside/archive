@@ -25,7 +25,7 @@
 #include <future>
 #include <unistd.h>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -1123,4 +1123,4 @@ std::unique_ptr<Sink> compress_sink(Format f, Sink &out, const WriteOptions &o, 
     }
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

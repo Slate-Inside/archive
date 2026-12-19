@@ -10,7 +10,7 @@
 #include <string_view>
 #include <vector>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 enum class Hash { Sha1, Sha256 };
 
@@ -64,4 +64,4 @@ private:
 void random_bytes(std::span<std::uint8_t> out);
 void secure_wipe(void *p, std::size_t n);
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

@@ -8,7 +8,7 @@
 
 #include <ctime>
 
-namespace raye::archive::detail::zip {
+namespace slate::archive::detail::zip {
 
 bool g_force_zip64 = false;
 
@@ -232,4 +232,4 @@ const char *method_label(std::uint16_t m)
     }
 }
 
-} // namespace raye::archive::detail::zip
+} // namespace slate::archive::detail::zip

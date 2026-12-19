@@ -6,7 +6,7 @@
 #include <span>
 #include <vector>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 class LzwDecoder {
 public:
@@ -30,4 +30,4 @@ private:
     bool block_;
 };
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

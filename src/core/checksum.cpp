@@ -9,7 +9,7 @@
 #include <nmmintrin.h>
 #endif
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 std::uint32_t crc32(std::uint32_t crc, const void *data, std::size_t n)
 {
@@ -96,4 +96,4 @@ std::uint32_t crc32c(std::uint32_t crc, const void *data, std::size_t n)
     return ~c;
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

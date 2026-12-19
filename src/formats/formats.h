@@ -2,7 +2,7 @@
 // Each format folder defines one of these in its register.cpp.
 #pragma once
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 void register_zip_formats();
 void register_7z_formats();
@@ -19,4 +19,4 @@ inline void register_all_formats()
     register_other_formats();
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

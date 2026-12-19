@@ -6,7 +6,7 @@
 
 using namespace std::literals;
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -36,4 +36,4 @@ public:
 
 void register_7z_formats() { register_driver(std::make_unique<SevenZipDriver>()); }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

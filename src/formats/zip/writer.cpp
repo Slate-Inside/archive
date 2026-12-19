@@ -22,7 +22,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-namespace raye::archive::detail::zip {
+namespace slate::archive::detail::zip {
 
 namespace {
 
@@ -845,4 +845,4 @@ private:
 
 std::unique_ptr<WriterImpl> make_writer() { return std::make_unique<ZipWriter>(); }
 
-} // namespace raye::archive::detail::zip
+} // namespace slate::archive::detail::zip

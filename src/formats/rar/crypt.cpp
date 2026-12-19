@@ -6,7 +6,7 @@
 
 #include <openssl/evp.h>
 
-namespace raye::archive::detail::rar {
+namespace slate::archive::detail::rar {
 
 Keys::~Keys()
 {
@@ -230,4 +230,4 @@ std::array<std::uint8_t, 32> rar5_mix_hash(const std::array<std::uint8_t, 32> &v
     return out;
 }
 
-} // namespace raye::archive::detail::rar
+} // namespace slate::archive::detail::rar

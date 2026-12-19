@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Raye archive engine, public API. One include for everything.
+// Slate archive engine, public API. One include for everything.
 #pragma once
 
-#include <raye/archive/entry.h>
-#include <raye/archive/error.h>
-#include <raye/archive/format.h>
-#include <raye/archive/io.h>
-#include <raye/archive/options.h>
+#include <slate/archive/entry.h>
+#include <slate/archive/error.h>
+#include <slate/archive/format.h>
+#include <slate/archive/io.h>
+#include <slate/archive/options.h>
 
 #include <filesystem>
 #include <memory>
 #include <vector>
 
-namespace raye::archive {
+namespace slate::archive {
 
 namespace detail { class ReaderImpl; }
 
@@ -99,4 +99,4 @@ void remove(const std::filesystem::path &archive, const std::vector<std::string>
 // Library version, "0.5~beta1".
 const char *version() noexcept;
 
-} // namespace raye::archive
+} // namespace slate::archive

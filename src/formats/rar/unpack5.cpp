@@ -7,7 +7,7 @@
 
 #include <deque>
 
-namespace raye::archive::detail::rar {
+namespace slate::archive::detail::rar {
 
 namespace {
 
@@ -328,4 +328,4 @@ std::unique_ptr<Decoder> make_rar5_decoder(std::uint64_t window, bool v7)
     return std::make_unique<Rar5>(window, v7);
 }
 
-} // namespace raye::archive::detail::rar
+} // namespace slate::archive::detail::rar

@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace raye::archive::detail::rar {
+namespace slate::archive::detail::rar {
 
 class Ppmd {
 public:
@@ -130,4 +130,4 @@ private:
     std::uint16_t bin_summ_[128][64] = {};
 };
 
-} // namespace raye::archive::detail::rar
+} // namespace slate::archive::detail::rar

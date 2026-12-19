@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
-#include <raye/archive/entry.h>
-#include <raye/archive/format.h>
+#include <slate/archive/entry.h>
+#include <slate/archive/format.h>
 
 #include <atomic>
 #include <condition_variable>
@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 
-namespace raye::archive {
+namespace slate::archive {
 
 // Pause / Resume / Cancel, shared between the UI thread and the workers.
 class Control {
@@ -122,4 +122,4 @@ struct WriteOptions {
     std::string comment;
 };
 
-} // namespace raye::archive
+} // namespace slate::archive

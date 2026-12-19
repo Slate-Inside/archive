@@ -6,7 +6,7 @@
 
 #include <map>
 
-namespace raye::archive::detail::rar {
+namespace slate::archive::detail::rar {
 
 namespace {
 
@@ -391,4 +391,4 @@ Parsed parse_rar4(const Volumes &vols, Context &ctx)
     return p;
 }
 
-} // namespace raye::archive::detail::rar
+} // namespace slate::archive::detail::rar

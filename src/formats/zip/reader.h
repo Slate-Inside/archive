@@ -3,7 +3,7 @@
 
 #include "zip.h"
 
-namespace raye::archive::detail::zip {
+namespace slate::archive::detail::zip {
 
 class ZipReader final : public ReaderImpl {
 public:
@@ -46,4 +46,4 @@ private:
     bool links_read_ = false;
 };
 
-} // namespace raye::archive::detail::zip
+} // namespace slate::archive::detail::zip

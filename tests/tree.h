@@ -23,7 +23,7 @@ inline std::string hex(const std::uint8_t *d, std::size_t n)
 
 inline std::string file_sha256(const std::filesystem::path &p)
 {
-    raye::archive::detail::Sha256 h;
+    slate::archive::detail::Sha256 h;
     std::ifstream f(p, std::ios::binary);
     std::vector<char> buf(1 << 16);
     while (f) {
@@ -48,7 +48,7 @@ inline std::string tree_hash(const std::filesystem::path &root)
     std::string all;
     for (auto &l : lines) all += l.second + "\n";
     std::uint8_t d[32];
-    raye::archive::detail::sha256(all.data(), all.size(), d);
+    slate::archive::detail::sha256(all.data(), all.size(), d);
     return hex(d, 32);
 }
 

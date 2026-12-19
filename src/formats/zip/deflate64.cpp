@@ -10,7 +10,7 @@
 #include <algorithm>
 #include <cstring>
 
-namespace raye::archive::detail::zip {
+namespace slate::archive::detail::zip {
 
 namespace {
 
@@ -286,4 +286,4 @@ private:
 
 std::unique_ptr<Coder> make_deflate64_decoder() { return std::make_unique<Inflate64>(); }
 
-} // namespace raye::archive::detail::zip
+} // namespace slate::archive::detail::zip

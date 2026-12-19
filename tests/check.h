@@ -2,7 +2,7 @@
 // Small test runner: TEST(name) { CHECK(...); }, one binary per file.
 #pragma once
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
 #include <cstdio>
 #include <functional>
@@ -41,11 +41,11 @@ inline void report(const char *file, int line, const std::string &what)
         if (!(va_ == vb_)) check::report(__FILE__, __LINE__, "CHECK_EQ(" #a ", " #b ") failed"); \
     } while (0)
 
-// Expects a raye::archive::Error with this code.
+// Expects a slate::archive::Error with this code.
 #define CHECK_THROWS_CODE(expr, ecode) \
     do { \
         bool thrown_ = false; \
-        try { expr; } catch (const raye::archive::Error &e_) { \
+        try { expr; } catch (const slate::archive::Error &e_) { \
             thrown_ = true; \
             if (e_.code() != (ecode)) check::report(__FILE__, __LINE__, std::string("wrong error: ") + e_.what()); \
         } \

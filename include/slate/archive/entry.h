@@ -5,7 +5,7 @@
 #include <optional>
 #include <string>
 
-namespace raye::archive {
+namespace slate::archive {
 
 enum class EntryType : std::uint8_t { File, Directory, Symlink, Hardlink, Other };
 
@@ -33,4 +33,4 @@ struct Entry {
     std::uint32_t volume = 0;       // volume the entry starts in
 };
 
-} // namespace raye::archive
+} // namespace slate::archive

@@ -10,7 +10,7 @@
 #include <mutex>
 #include <set>
 
-namespace raye::archive::detail::rar {
+namespace slate::archive::detail::rar {
 
 namespace {
 
@@ -333,4 +333,4 @@ std::unique_ptr<ReaderImpl> open_rar(const OpenRequest &req, Context &ctx, bool 
     return r;
 }
 
-} // namespace raye::archive::detail::rar
+} // namespace slate::archive::detail::rar

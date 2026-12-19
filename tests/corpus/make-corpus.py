@@ -14,7 +14,7 @@ import shutil
 import zlib
 
 WORDS = ("the of and to in is was for on that with as by at from this archive file folder "
-         "raye window start taskbar settings update store picture music video document "
+         "slate window start taskbar settings update store picture music video document "
          "compress extract password volume solid block dictionary thread").split()
 
 
@@ -50,7 +50,7 @@ def main():
     write(f"{a.out}/text/book.txt", text(rng, mb(8)))
     write(f"{a.out}/text/notes.md", text(rng, mb(0.3)))
     write(f"{a.out}/text/log/2026-11-11.log", b"".join(
-        b"2026-11-11 %02d:%02d:%02d raye-update: checked %d packages\n" % (h % 24, h % 60, h * 7 % 60, h) for h in range(mb(2) // 50)))
+        b"2026-11-11 %02d:%02d:%02d slate-update: checked %d packages\n" % (h % 24, h % 60, h * 7 % 60, h) for h in range(mb(2) // 50)))
     write(f"{a.out}/binary/random.bin", rng.randbytes(mb(4)))
     write(f"{a.out}/binary/zeros.bin", bytes(mb(6)))
     # Looks like code: a repeating structure with small changes (BCJ-friendly-ish).

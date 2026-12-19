@@ -4,7 +4,7 @@
 #include "../check.h"
 #include "../tree.h"
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include <cstdlib>
 #include <fstream>
@@ -12,7 +12,7 @@
 #include <sstream>
 #include <unistd.h>
 
-using namespace raye::archive;
+using namespace slate::archive;
 namespace fs = std::filesystem;
 
 static fs::path g_dir;
@@ -20,7 +20,7 @@ static fs::path g_dir;
 static std::set<std::string> expected_ready()
 {
     std::set<std::string> s;
-    if (const char *e = std::getenv("RAYE_ARCHIVE_EXPECT_READY")) {
+    if (const char *e = std::getenv("SLATE_ARCHIVE_EXPECT_READY")) {
         std::stringstream ss(e);
         for (std::string t; std::getline(ss, t, ',');) s.insert(t);
     }
@@ -45,7 +45,7 @@ TEST(manifest_fixtures)
             check::report(file.c_str(), 0, std::string("detected as ") + format_name(d.format) + ", expected " + fmt);
             continue;
         }
-        const fs::path out = fs::temp_directory_path() / ("raye-fixture-" + std::to_string(::getpid()));
+        const fs::path out = fs::temp_directory_path() / ("slate-fixture-" + std::to_string(::getpid()));
         fs::remove_all(out);
         try {
             OpenOptions oo;

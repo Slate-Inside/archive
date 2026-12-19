@@ -4,11 +4,11 @@
 #include "../check.h"
 #include "../tree.h"
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include <unistd.h>
 
-using namespace raye::archive;
+using namespace slate::archive;
 namespace fs = std::filesystem;
 
 static fs::path g_corpus;
@@ -16,7 +16,7 @@ static fs::path g_corpus;
 TEST(roundtrip_every_writable_format)
 {
     const std::string want = check::tree_hash(g_corpus);
-    const fs::path work = fs::temp_directory_path() / ("raye-roundtrip-" + std::to_string(::getpid()));
+    const fs::path work = fs::temp_directory_path() / ("slate-roundtrip-" + std::to_string(::getpid()));
     for (Format f : {Format::SevenZip, Format::Zip, Format::Tar, Format::Gzip, Format::Xz, Format::Zstd}) {
         if (!format_can_write(f)) {
             std::printf("  wait  %s has no writer yet\n", format_name(f));

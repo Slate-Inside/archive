@@ -4,13 +4,13 @@
 // fills up the model restarts at the same moment, and both sides agree.
 #include "ppmd.h"
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
 #include <algorithm>
 #include <cstdlib>
 #include <cstring>
 
-namespace raye::archive::detail::ppmd7 {
+namespace slate::archive::detail::ppmd7 {
 
 namespace {
 
@@ -823,4 +823,4 @@ void Encoder::symbol(int c)
     }
 }
 
-} // namespace raye::archive::detail::ppmd7
+} // namespace slate::archive::detail::ppmd7

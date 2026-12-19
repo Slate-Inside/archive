@@ -13,7 +13,7 @@
 #include <map>
 #include <tuple>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -317,4 +317,4 @@ std::unique_ptr<ReaderImpl> open_rpm(const OpenRequest &req)
     return std::make_unique<CpioReader>(req.source, pos, f, f == Format::Tar ? "RPM" : std::string("RPM, ") + format_name(f));
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

@@ -1,0 +1,3 @@
+usr/include/slate/archive
+usr/lib/*/libslate-archive.so
+usr/lib/*/pkgconfig/slate-archive.pc

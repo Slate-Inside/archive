@@ -7,7 +7,7 @@
 
 #include <mutex>
 
-namespace raye::archive::detail::sevenz {
+namespace slate::archive::detail::sevenz {
 
 class Reader final : public ReaderImpl {
 public:
@@ -55,4 +55,4 @@ private:
 
 std::string folder_label(const Folder &f);
 
-} // namespace raye::archive::detail::sevenz
+} // namespace slate::archive::detail::sevenz

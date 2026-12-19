@@ -9,7 +9,7 @@
 #include <cstring>
 #include <filesystem>
 
-namespace raye::archive::detail::sevenz {
+namespace slate::archive::detail::sevenz {
 
 namespace {
 
@@ -396,4 +396,4 @@ void Reader::extract(const std::vector<std::size_t> &indexes, EntryHandler &hand
     });
 }
 
-} // namespace raye::archive::detail::sevenz
+} // namespace slate::archive::detail::sevenz

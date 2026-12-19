@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
-namespace raye::archive {
+namespace slate::archive {
 
 const char *error_code_name(ErrorCode code) noexcept
 {
@@ -9,7 +9,7 @@ const char *error_code_name(ErrorCode code) noexcept
     case ErrorCode::Ok: return "ok";
     case ErrorCode::Io: return "input/output error";
     case ErrorCode::NotFound: return "not found";
-    case ErrorCode::UnknownFormat: return "not an archive Raye knows";
+    case ErrorCode::UnknownFormat: return "not an archive Slate knows";
     case ErrorCode::NotImplemented: return "not supported yet";
     case ErrorCode::Corrupt: return "archive is damaged";
     case ErrorCode::Truncated: return "archive is incomplete";
@@ -46,4 +46,4 @@ void fail(ErrorCode code, const std::string &message, const std::string &path)
     throw Error(code, message, path);
 }
 
-} // namespace raye::archive
+} // namespace slate::archive

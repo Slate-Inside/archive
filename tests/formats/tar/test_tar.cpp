@@ -2,7 +2,7 @@
 #include "../../check.h"
 #include "../../tree.h"
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include "core/bytes.h"
 #include "core/codec.h"
@@ -15,8 +15,8 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-using namespace raye::archive;
-using namespace raye::archive::detail;
+using namespace slate::archive;
+using namespace slate::archive::detail;
 namespace fs = std::filesystem;
 
 namespace {
@@ -25,7 +25,7 @@ fs::path g_fixtures;
 
 fs::path temp_dir(const std::string &tag)
 {
-    fs::path p = fs::temp_directory_path() / ("raye-tar-" + std::to_string(::getpid()) + "-" + tag);
+    fs::path p = fs::temp_directory_path() / ("slate-tar-" + std::to_string(::getpid()) + "-" + tag);
     fs::remove_all(p);
     fs::create_directories(p);
     return p;
@@ -34,7 +34,7 @@ fs::path temp_dir(const std::string &tag)
 std::vector<std::uint8_t> text_bytes(std::size_t n, unsigned seed)
 {
     std::mt19937 r(seed);
-    static const char *words[] = {"archive", "raye", "window", "folder", "tar", "stream", "block", "zero", "the", "of"};
+    static const char *words[] = {"archive", "slate", "window", "folder", "tar", "stream", "block", "zero", "the", "of"};
     std::vector<std::uint8_t> v;
     v.reserve(n);
     while (v.size() < n) {

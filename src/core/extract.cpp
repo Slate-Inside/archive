@@ -3,7 +3,7 @@
 
 #include "context.h"
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
 #include <algorithm>
 #include <cerrno>
@@ -15,7 +15,7 @@
 #include <sys/statvfs.h>
 #include <unistd.h>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace fs = std::filesystem;
 
@@ -368,7 +368,7 @@ std::unique_ptr<Sink> Extractor::begin(const Entry &e)
     static thread_local std::mt19937_64 rng{std::random_device{}()};
     for (int tries = 0; tries < 100; ++tries) {
         char tmp[40];
-        std::snprintf(tmp, sizeof tmp, ".raye-%016llx.part", static_cast<unsigned long long>(rng()));
+        std::snprintf(tmp, sizeof tmp, ".slate-%016llx.part", static_cast<unsigned long long>(rng()));
         int fd = ::openat(parent.fd, tmp, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
         if (fd >= 0) {
             d.ctx.file_started(e.path);
@@ -424,4 +424,4 @@ void Extractor::finish()
     }
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

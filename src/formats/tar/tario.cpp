@@ -18,7 +18,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -536,4 +536,4 @@ void TarWriter::write(const std::vector<PlanItem> &plan, ReaderImpl *existing, S
     if (cs) cs->finish();
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

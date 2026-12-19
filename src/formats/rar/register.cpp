@@ -10,7 +10,7 @@
 
 using namespace std::literals;
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace rar {
 std::unique_ptr<ReaderImpl> open_rar(const OpenRequest &req, Context &ctx, bool rar5);
@@ -85,4 +85,4 @@ void register_rar_formats()
     register_driver(std::make_unique<RarDriver>(Format::Rar5, kRar5));
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

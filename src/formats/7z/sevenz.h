@@ -4,7 +4,7 @@
 
 #include "../../core/bytes.h"
 
-#include <raye/archive/entry.h>
+#include <slate/archive/entry.h>
 
 #include <array>
 #include <cstdint>
@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace raye::archive::detail::sevenz {
+namespace slate::archive::detail::sevenz {
 
 inline constexpr std::uint8_t kSignature[6] = {'7', 'z', 0xBC, 0xAF, 0x27, 0x1C};
 inline constexpr std::size_t kStartHeaderSize = 32;
@@ -111,4 +111,4 @@ std::uint64_t unix_to_filetime(const Timestamp &t);
 inline constexpr std::uint32_t kAttrDirectory = 0x10, kAttrReadOnly = 0x01, kAttrArchive = 0x20,
                                kAttrUnixExtension = 0x8000;
 
-} // namespace raye::archive::detail::sevenz
+} // namespace slate::archive::detail::sevenz

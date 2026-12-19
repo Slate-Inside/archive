@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sevenz.h"
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
 #include <algorithm>
 #include <cstdio>
 
-namespace raye::archive::detail::sevenz {
+namespace slate::archive::detail::sevenz {
 
 namespace {
 
@@ -749,4 +749,4 @@ std::string method_label(std::uint64_t id)
     return b;
 }
 
-} // namespace raye::archive::detail::sevenz
+} // namespace slate::archive::detail::sevenz

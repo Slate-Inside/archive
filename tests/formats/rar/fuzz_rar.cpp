@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // libFuzzer target for the RAR reader. Seed it with the RAR fixtures.
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include <cstddef>
 #include <cstdint>
 
-using namespace raye::archive;
+using namespace slate::archive;
 
 extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t size)
 {

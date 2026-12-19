@@ -5,7 +5,7 @@
 
 #include "stream.h"
 
-#include <raye/archive/entry.h>
+#include <slate/archive/entry.h>
 
 #include <map>
 #include <optional>
@@ -13,7 +13,7 @@
 #include <utility>
 #include <vector>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 struct TarItem {
     Entry entry;
@@ -94,4 +94,4 @@ void expand_sparse(const TarItem &item, Read &&read, Write &&write)
     hole(item.entry.size - at);
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

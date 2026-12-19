@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "tar.h"
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
 #include <algorithm>
 #include <array>
@@ -9,7 +9,7 @@
 #include <cstdio>
 #include <cstring>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -523,4 +523,4 @@ std::vector<std::uint8_t> tar_header(const TarHeaderIn &h)
     return out;
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

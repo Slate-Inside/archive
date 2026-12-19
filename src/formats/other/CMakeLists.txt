@@ -1,5 +1,5 @@
 # Sources of the other format. Add new files here, never in the top CMakeLists.
-target_sources(raye-archive PRIVATE
+target_sources(slate-archive PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/register.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/items.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/cpio.cpp

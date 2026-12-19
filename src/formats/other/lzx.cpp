@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 [[noreturn]] void damaged() { fail(ErrorCode::Corrupt, "LZX data is damaged"); }
@@ -242,4 +242,4 @@ void LzxDecoder::frame(std::span<const std::uint8_t> in, std::size_t &pos, std::
     if (left_ & 15) drop(left_ & 15);
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

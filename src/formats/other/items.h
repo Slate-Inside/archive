@@ -13,7 +13,7 @@
 #include <utility>
 #include <vector>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 struct Item {
     Entry entry;
@@ -57,4 +57,4 @@ std::string latin1_to_utf8(std::string_view s);
 // already UTF-8, else read as Shift-JIS when that decodes cleanly, else CP437.
 std::string legacy_name_to_utf8(std::string_view s);
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

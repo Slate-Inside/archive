@@ -6,15 +6,15 @@
 #include "core/codec.h"
 #include "formats/zip/zip.h"
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include <fstream>
 #include <random>
 #include <unistd.h>
 
-using namespace raye::archive;
+using namespace slate::archive;
 namespace fs = std::filesystem;
-namespace zip = raye::archive::detail::zip;
+namespace zip = slate::archive::detail::zip;
 
 static fs::path g_dir;
 static const char *kBasicTree = "a756f55396713b0a35ea72b2cda1245c1cfe91f271b6d94536585f82160f4c3b";
@@ -27,7 +27,7 @@ static std::vector<std::uint8_t> slurp(const fs::path &p)
 
 static fs::path scratch(const char *tag)
 {
-    fs::path p = fs::temp_directory_path() / ("raye-zip-" + std::string(tag) + "-" + std::to_string(::getpid()));
+    fs::path p = fs::temp_directory_path() / ("slate-zip-" + std::string(tag) + "-" + std::to_string(::getpid()));
     fs::remove_all(p);
     fs::create_directories(p);
     return p;
@@ -105,11 +105,11 @@ TEST(passwords)
         // The callback is asked again after a wrong answer.
         int asked = 0;
         Callbacks cb;
-        cb.password = [&](const PasswordRequest &) -> std::optional<std::string> { return ++asked == 1 ? "nope" : "raye"; };
+        cb.password = [&](const PasswordRequest &) -> std::optional<std::string> { return ++asked == 1 ? "nope" : "slate"; };
         const fs::path out = scratch("cbpw");
         a.extract_all(out, {}, cb);
         CHECK_EQ(asked, 2);
-        auto r = Archive::open(g_dir / name, OpenOptions{std::string("raye"), {}, {}}).test();
+        auto r = Archive::open(g_dir / name, OpenOptions{std::string("slate"), {}, {}}).test();
         CHECK(r.ok());
         fs::remove_all(out);
     }
@@ -191,7 +191,7 @@ TEST(truncated_archives_never_crash)
         for (std::size_t cut = 0; cut < full.size(); cut += 1 + cut / 7) {
             std::vector<std::uint8_t> part(full.begin(), full.begin() + std::ptrdiff_t(cut));
             try {
-                auto a = open_bytes(part, "raye");
+                auto a = open_bytes(part, "slate");
                 (void)a.test();
             } catch (const Error &) {
             }
@@ -220,7 +220,7 @@ TEST(flipped_bytes_never_crash)
             auto b = full;
             for (int k = 0; k < 4; ++k) b[rng() % b.size()] ^= std::uint8_t(1u << (rng() % 8));
             try {
-                auto a = open_bytes(b, "raye");
+                auto a = open_bytes(b, "slate");
                 (void)a.test();
             } catch (const Error &) {
             }

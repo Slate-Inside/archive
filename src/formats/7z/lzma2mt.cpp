@@ -3,7 +3,7 @@
 
 #include "../../core/codec.h"
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
 #include <algorithm>
 #include <condition_variable>
@@ -13,7 +13,7 @@
 #include <thread>
 #include <vector>
 
-namespace raye::archive::detail::sevenz {
+namespace slate::archive::detail::sevenz {
 
 namespace {
 
@@ -200,4 +200,4 @@ std::unique_ptr<Pull> open_lzma2_parallel(const Source &src, std::uint64_t offse
     return std::make_unique<ParallelLzma2Pull>(src, std::move(pieces), props, threads);
 }
 
-} // namespace raye::archive::detail::sevenz
+} // namespace slate::archive::detail::sevenz

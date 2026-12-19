@@ -13,7 +13,7 @@
 #include <map>
 #include <zlib.h>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -278,4 +278,4 @@ std::unique_ptr<ReaderImpl> open_cab(const OpenRequest &req)
     return std::make_unique<CabReader>(req.source, req.detection.offset);
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

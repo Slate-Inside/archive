@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
-#include <raye/archive/options.h>
+#include <slate/archive/options.h>
 
 #include "threadpool.h"
 
@@ -10,7 +10,7 @@
 #include <optional>
 #include <string>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 // Everything a driver needs from the caller during one operation.
 class Context {
@@ -54,4 +54,4 @@ private:
     std::uint64_t rate_bytes_ = 0;
 };
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

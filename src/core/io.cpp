@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-#include <raye/archive/error.h>
-#include <raye/archive/io.h>
+#include <slate/archive/error.h>
+#include <slate/archive/io.h>
 
 #include "bytes.h"
 
@@ -11,7 +11,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-namespace raye::archive {
+namespace slate::archive {
 
 namespace fs = std::filesystem;
 
@@ -375,4 +375,4 @@ void check_alloc(std::uint64_t wanted, std::uint64_t archive_size, std::uint64_t
 }
 
 } // namespace detail
-} // namespace raye::archive
+} // namespace slate::archive

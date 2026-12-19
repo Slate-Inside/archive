@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <ctime>
 
-namespace raye::archive::detail::rar {
+namespace slate::archive::detail::rar {
 
 const Source &Volumes::get(std::uint32_t v, const std::string &entry) const
 {
@@ -266,4 +266,4 @@ std::string legacy_name(std::string_view s)
     return out;
 }
 
-} // namespace raye::archive::detail::rar
+} // namespace slate::archive::detail::rar

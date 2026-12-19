@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "../check.h"
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include "core/context.h"
 #include "core/extract.h"
@@ -9,15 +9,15 @@
 #include <fstream>
 #include <unistd.h>
 
-using namespace raye::archive;
-using namespace raye::archive::detail;
+using namespace slate::archive;
+using namespace slate::archive::detail;
 namespace fs = std::filesystem;
 
 namespace {
 
 fs::path temp_dir(const char *tag)
 {
-    fs::path p = fs::temp_directory_path() / ("raye-archive-x-" + std::to_string(::getpid()) + "-" + tag);
+    fs::path p = fs::temp_directory_path() / ("slate-archive-x-" + std::to_string(::getpid()) + "-" + tag);
     fs::remove_all(p);
     fs::create_directories(p);
     return p;

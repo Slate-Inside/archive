@@ -3,7 +3,7 @@
 // src/formats/<name>/register.cpp.
 #pragma once
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include "context.h"
 
@@ -15,7 +15,7 @@
 #include <string_view>
 #include <vector>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 struct ProbeInput {
     const Source &source;
@@ -127,4 +127,4 @@ void register_driver(std::unique_ptr<Driver> driver);
 const std::vector<std::unique_ptr<Driver>> &drivers();
 const Driver *driver_for(Format f);
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

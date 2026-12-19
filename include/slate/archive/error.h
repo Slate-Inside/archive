@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace raye::archive {
+namespace slate::archive {
 
 // Stable codes: the interface maps them to its own English/French text.
 enum class ErrorCode : std::uint16_t {
@@ -53,4 +53,4 @@ private:
 
 [[noreturn]] void fail(ErrorCode code, const std::string &message, const std::string &path = {});
 
-} // namespace raye::archive
+} // namespace slate::archive

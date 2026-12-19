@@ -1,7 +1,7 @@
 # file format tree-hash(bsdtar extraction) [password]   -- written by make-fixtures.sh
 basic.zip zip d1dc4230aebb6f79a6ebca0f78ee0b56a1d06c77b3273cdad77c39e5312d6c45 
-basic-zipcrypto.zip zip d1dc4230aebb6f79a6ebca0f78ee0b56a1d06c77b3273cdad77c39e5312d6c45 raye
-basic-aes.zip zip a756f55396713b0a35ea72b2cda1245c1cfe91f271b6d94536585f82160f4c3b raye
+basic-zipcrypto.zip zip d1dc4230aebb6f79a6ebca0f78ee0b56a1d06c77b3273cdad77c39e5312d6c45 slate
+basic-aes.zip zip a756f55396713b0a35ea72b2cda1245c1cfe91f271b6d94536585f82160f4c3b slate
 basic-deflate64.zip zip a756f55396713b0a35ea72b2cda1245c1cfe91f271b6d94536585f82160f4c3b 
 basic-lzma.zip zip a756f55396713b0a35ea72b2cda1245c1cfe91f271b6d94536585f82160f4c3b 
 basic-bzip2.zip zip a756f55396713b0a35ea72b2cda1245c1cfe91f271b6d94536585f82160f4c3b 
@@ -11,8 +11,8 @@ basic-ppmd.7z 7z a756f55396713b0a35ea72b2cda1245c1cfe91f271b6d94536585f82160f4c3
 basic-bzip2.7z 7z a756f55396713b0a35ea72b2cda1245c1cfe91f271b6d94536585f82160f4c3b 
 basic-deflate.7z 7z a756f55396713b0a35ea72b2cda1245c1cfe91f271b6d94536585f82160f4c3b 
 basic-bcj2.7z 7z a756f55396713b0a35ea72b2cda1245c1cfe91f271b6d94536585f82160f4c3b 
-basic-encrypted-names.7z 7z - raye
-basic-encrypted.7z 7z - raye
+basic-encrypted-names.7z 7z - slate
+basic-encrypted.7z 7z - slate
 basic.tar tar d1dc4230aebb6f79a6ebca0f78ee0b56a1d06c77b3273cdad77c39e5312d6c45 
 basic-pax.tar tar d1dc4230aebb6f79a6ebca0f78ee0b56a1d06c77b3273cdad77c39e5312d6c45 
 basic-gnu.tar tar d1dc4230aebb6f79a6ebca0f78ee0b56a1d06c77b3273cdad77c39e5312d6c45 

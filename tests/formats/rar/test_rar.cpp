@@ -7,16 +7,16 @@
 #include "core/checksum.h"
 #include "formats/rar/rar.h"
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include <fstream>
 #include <random>
 #include <sstream>
 #include <unistd.h>
 
-using namespace raye::archive;
+using namespace slate::archive;
 namespace fs = std::filesystem;
-namespace rar = raye::archive::detail::rar;
+namespace rar = slate::archive::detail::rar;
 
 static fs::path g_dir;
 
@@ -28,7 +28,7 @@ static std::vector<std::uint8_t> slurp(const fs::path &p)
 
 static fs::path scratch(const char *tag)
 {
-    auto d = fs::temp_directory_path() / ("raye-rar-" + std::string(tag) + "-" + std::to_string(::getpid()));
+    auto d = fs::temp_directory_path() / ("slate-rar-" + std::string(tag) + "-" + std::to_string(::getpid()));
     fs::remove_all(d);
     fs::create_directories(d);
     return d;
@@ -36,7 +36,7 @@ static fs::path scratch(const char *tag)
 
 static std::string b2sp_hex(const std::vector<std::uint8_t> &d, std::size_t chunk)
 {
-    raye::archive::detail::Blake2sp h;
+    slate::archive::detail::Blake2sp h;
     for (std::size_t i = 0; i < d.size(); i += chunk) h.update(d.data() + i, std::min(chunk, d.size() - i));
     auto r = h.final();
     return check::hex(r.data(), r.size());

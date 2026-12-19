@@ -3,7 +3,7 @@
 
 #include <atomic>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 unsigned default_threads(int requested)
 {
@@ -86,4 +86,4 @@ void ThreadPool::parallel_for(std::size_t n, const std::function<void(std::size_
     if (first) std::rethrow_exception(first);
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

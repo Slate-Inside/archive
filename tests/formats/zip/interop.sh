@@ -1,6 +1,6 @@
 #!/bin/sh
-# ZIP files go both ways between raye-archive and zip/unzip, bsdtar and 7z.
-# usage: interop.sh RAYE-ARCHIVE CORPUS   (exit 77 = tools missing, skipped)
+# ZIP files go both ways between slate-archive and zip/unzip, bsdtar and 7z.
+# usage: interop.sh SLATE-ARCHIVE CORPUS   (exit 77 = tools missing, skipped)
 set -u
 R=$(realpath "$1")
 C=$(realpath "$2")

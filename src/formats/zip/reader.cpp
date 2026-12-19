@@ -10,7 +10,7 @@
 #include <cstring>
 #include <sys/stat.h>
 
-namespace raye::archive::detail::zip {
+namespace slate::archive::detail::zip {
 
 namespace fs = std::filesystem;
 
@@ -687,4 +687,4 @@ bool ZipReader::copy_raw(std::size_t i, Sink &out, Context &ctx)
     return true;
 }
 
-} // namespace raye::archive::detail::zip
+} // namespace slate::archive::detail::zip

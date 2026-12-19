@@ -19,7 +19,7 @@
 #include <future>
 #include <mutex>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -282,4 +282,4 @@ std::unique_ptr<InStream> open_bzip2_parallel(const Source &src, std::uint64_t s
     return std::make_unique<Bz2ParallelStream>(src, std::move(l), threads);
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

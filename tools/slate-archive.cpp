@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// raye-archive: command line front end of the Raye archive engine.
-#include <raye/archive/archive.h>
+// slate-archive: command line front end of the Slate archive engine.
+#include <slate/archive/archive.h>
 
 #include <cstdio>
 #include <cstring>
@@ -11,7 +11,7 @@
 #include <unistd.h>
 #include <vector>
 
-namespace ra = raye::archive;
+namespace ra = slate::archive;
 namespace fs = std::filesystem;
 
 namespace {
@@ -19,7 +19,7 @@ namespace {
 void usage(std::FILE *f)
 {
     std::fprintf(f,
-        "Usage: raye-archive <command> [options] <archive> [files...]\n"
+        "Usage: slate-archive <command> [options] <archive> [files...]\n"
         "\n"
         "Commands:\n"
         "  l   list the contents\n"
@@ -118,7 +118,7 @@ Args parse(int argc, char **argv)
     if (argc < 2) { usage(stderr); std::exit(2); }
     a.cmd = argv[1];
     if (a.cmd == "-h" || a.cmd == "--help") { usage(stdout); std::exit(0); }
-    if (a.cmd == "--version") { std::printf("raye-archive %s\n", ra::version()); std::exit(0); }
+    if (a.cmd == "--version") { std::printf("slate-archive %s\n", ra::version()); std::exit(0); }
     auto need = [&](int &i) -> std::string {
         if (i + 1 >= argc) throw ra::Error(ra::ErrorCode::InvalidOption, std::string(argv[i]) + " needs a value");
         return argv[++i];
@@ -323,10 +323,10 @@ int main(int argc, char **argv)
         usage(stderr);
         return 2;
     } catch (const ra::Error &e) {
-        std::fprintf(stderr, "\nraye-archive: %s (%s)\n", e.what(), ra::error_code_name(e.code()));
+        std::fprintf(stderr, "\nslate-archive: %s (%s)\n", e.what(), ra::error_code_name(e.code()));
         return e.code() == ra::ErrorCode::InvalidOption ? 2 : e.code() == ra::ErrorCode::Cancelled ? 130 : 1;
     } catch (const std::exception &e) {
-        std::fprintf(stderr, "\nraye-archive: %s\n", e.what());
+        std::fprintf(stderr, "\nslate-archive: %s\n", e.what());
         return 1;
     }
 }

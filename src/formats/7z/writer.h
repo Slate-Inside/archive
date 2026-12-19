@@ -3,8 +3,8 @@
 
 #include "../../core/driver.h"
 
-namespace raye::archive::detail::sevenz {
+namespace slate::archive::detail::sevenz {
 
 std::unique_ptr<WriterImpl> make_writer();
 
-} // namespace raye::archive::detail::sevenz
+} // namespace slate::archive::detail::sevenz

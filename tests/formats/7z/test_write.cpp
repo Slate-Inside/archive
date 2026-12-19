@@ -4,13 +4,13 @@
 #include "check.h"
 #include "tree.h"
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include <fstream>
 #include <random>
 #include <unistd.h>
 
-using namespace raye::archive;
+using namespace slate::archive;
 namespace fs = std::filesystem;
 
 static fs::path g_work;
@@ -25,7 +25,7 @@ static void put(const fs::path &p, const std::vector<std::uint8_t> &d)
 static std::vector<std::uint8_t> text(std::size_t n, unsigned seed)
 {
     std::mt19937 rng(seed);
-    const char *w[] = {"raye ", "archive ", "window ", "solid ", "the ", "of ", "\n"};
+    const char *w[] = {"slate ", "archive ", "window ", "solid ", "the ", "of ", "\n"};
     std::string s;
     while (s.size() < n) s += w[rng() % 7];
     s.resize(n);
@@ -195,7 +195,7 @@ TEST(empty_archive)
 
 int main()
 {
-    g_work = fs::temp_directory_path() / ("raye-7z-write-" + std::to_string(::getpid()));
+    g_work = fs::temp_directory_path() / ("slate-7z-write-" + std::to_string(::getpid()));
     fs::remove_all(g_work);
     fs::create_directories(g_work);
     for (auto &c : check::cases()) {

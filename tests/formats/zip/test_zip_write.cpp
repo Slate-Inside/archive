@@ -4,20 +4,20 @@
 
 #include "formats/zip/zip.h"
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include <fstream>
 #include <random>
 #include <unistd.h>
 
-using namespace raye::archive;
+using namespace slate::archive;
 namespace fs = std::filesystem;
 
 static fs::path g_corpus;
 
 static fs::path scratch(const std::string &tag)
 {
-    fs::path p = fs::temp_directory_path() / ("raye-zipw-" + tag + "-" + std::to_string(::getpid()));
+    fs::path p = fs::temp_directory_path() / ("slate-zipw-" + tag + "-" + std::to_string(::getpid()));
     fs::remove_all(p);
     fs::create_directories(p);
     return p;
@@ -139,7 +139,7 @@ TEST(add_and_remove_keep_old_entries_as_stored)
     WriteOptions w;
     w.format = Format::Zip;
     w.password = "first";
-    w.comment = "made by raye";
+    w.comment = "made by slate";
     create(d / "x.zip", {InputItem{d / "one", "one"}}, w);
     // Second file with another password: the first one is copied, not re-encrypted.
     WriteOptions w2;
@@ -147,7 +147,7 @@ TEST(add_and_remove_keep_old_entries_as_stored)
     add(d / "x.zip", {InputItem{d / "two", "two"}}, w2);
     auto a = Archive::open(d / "x.zip");
     CHECK_EQ(a.entries().size(), std::size_t(4));
-    CHECK_EQ(a.info().comment, std::string("made by raye"));
+    CHECK_EQ(a.info().comment, std::string("made by slate"));
     MemorySink one, two;
     ExtractOptions p1, p2;
     p1.password = "first";

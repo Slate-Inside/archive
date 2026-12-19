@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <memory>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 // CRC-32 (ZIP, 7z, gzip, RAR). Incremental: crc = crc32(crc, data, n), start at 0.
 std::uint32_t crc32(std::uint32_t crc, const void *data, std::size_t n);
@@ -29,4 +29,4 @@ private:
     std::unique_ptr<State> s_;
 };
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

@@ -4,7 +4,7 @@
 #include "bytes.h"
 #include "context.h"
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
 #include <algorithm>
 #include <brotli/decode.h>
@@ -15,7 +15,7 @@
 #include <zlib.h>
 #include <zstd.h>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -485,4 +485,4 @@ std::vector<std::uint8_t> encode_buffer(Codec c, std::span<const std::uint8_t> i
     }
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

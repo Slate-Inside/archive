@@ -8,7 +8,7 @@
 
 using namespace std::literals;
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -44,4 +44,4 @@ public:
 
 void register_zip_formats() { register_driver(std::make_unique<ZipDriver>()); }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

@@ -7,7 +7,7 @@
 #include <memory>
 #include <vector>
 
-namespace raye::archive::detail::ppmd7 {
+namespace slate::archive::detail::ppmd7 {
 
 class Model;
 
@@ -49,4 +49,4 @@ private:
     std::uint64_t cache_size_ = 1;
 };
 
-} // namespace raye::archive::detail::ppmd7
+} // namespace slate::archive::detail::ppmd7

@@ -3,14 +3,14 @@
 // liblz4, libbrotli). Format code drives them through one interface.
 #pragma once
 
-#include <raye/archive/io.h>
+#include <slate/archive/io.h>
 
 #include <cstdint>
 #include <memory>
 #include <span>
 #include <vector>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 class Context;
 class SourceReader;
@@ -65,4 +65,4 @@ std::vector<std::uint8_t> decode_buffer(Codec c, std::span<const std::uint8_t> i
                                         const CodecParams &p = {});
 std::vector<std::uint8_t> encode_buffer(Codec c, std::span<const std::uint8_t> in, CodecParams &p);
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

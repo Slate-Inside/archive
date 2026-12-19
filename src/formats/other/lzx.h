@@ -7,7 +7,7 @@
 #include <span>
 #include <vector>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 class LzxDecoder {
 public:
@@ -51,4 +51,4 @@ private:
     std::vector<std::uint8_t> extra_;
 };
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

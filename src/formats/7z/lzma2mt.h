@@ -3,12 +3,12 @@
 
 #include "streams.h"
 
-#include <raye/archive/io.h>
+#include <slate/archive/io.h>
 
 #include <cstdint>
 #include <memory>
 
-namespace raye::archive::detail::sevenz {
+namespace slate::archive::detail::sevenz {
 
 // An LZMA2 stream cut where the dictionary resets (what 7-Zip writes with
 // several threads) is decoded on several threads, in order. Returns nullptr
@@ -17,4 +17,4 @@ namespace raye::archive::detail::sevenz {
 std::unique_ptr<Pull> open_lzma2_parallel(const Source &src, std::uint64_t offset, std::uint64_t packed,
                                           std::uint8_t props, std::uint64_t unpacked, unsigned threads);
 
-} // namespace raye::archive::detail::sevenz
+} // namespace slate::archive::detail::sevenz

@@ -25,7 +25,7 @@
 #include <lzma.h>
 #include <unistd.h>
 
-namespace raye::archive::detail::sevenz {
+namespace slate::archive::detail::sevenz {
 
 namespace {
 
@@ -1173,4 +1173,4 @@ void Writer::write(const std::vector<PlanItem> &plan, ReaderImpl *existing, Sink
     secure_wipe(s.key.data(), s.key.size());
 }
 
-} // namespace raye::archive::detail::sevenz
+} // namespace slate::archive::detail::sevenz

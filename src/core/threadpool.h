@@ -11,7 +11,7 @@
 #include <thread>
 #include <vector>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 // Fixed set of workers. Tasks must not wait on other tasks of the same pool.
 class ThreadPool {
@@ -48,4 +48,4 @@ private:
 
 unsigned default_threads(int requested); // 0 or negative = cores
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

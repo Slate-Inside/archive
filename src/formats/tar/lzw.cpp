@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "lzw.h"
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 LzwDecoder::LzwDecoder(std::uint8_t flags)
     : prefix_(1 << 16), suffix_(1 << 16), stack_((1 << 16) + 1), maxbits_(flags & 0x1f), block_(flags & 0x80)
@@ -91,4 +91,4 @@ std::size_t LzwDecoder::decode(std::span<const std::uint8_t> in, std::size_t &us
     (void)eof;
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

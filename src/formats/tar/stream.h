@@ -3,15 +3,15 @@
 // The tar reader and the single-file readers (.gz, .xz ...) both use them.
 #pragma once
 
-#include <raye/archive/format.h>
-#include <raye/archive/io.h>
-#include <raye/archive/options.h>
+#include <slate/archive/format.h>
+#include <slate/archive/io.h>
+#include <slate/archive/options.h>
 
 #include <cstdint>
 #include <memory>
 #include <string>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 class Context;
 
@@ -63,4 +63,4 @@ std::uint64_t memory_budget();
 // Most a decoder may allocate (enough for any real xz/lzma dictionary).
 std::uint64_t decode_memlimit();
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

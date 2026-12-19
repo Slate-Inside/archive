@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "context.h"
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
-namespace raye::archive {
+namespace slate::archive {
 
 void Control::pause()
 {
@@ -136,4 +136,4 @@ void Context::report_locked(bool force)
 }
 
 } // namespace detail
-} // namespace raye::archive
+} // namespace slate::archive

@@ -11,7 +11,7 @@
 #include <span>
 #include <vector>
 
-namespace raye::archive::detail::filters {
+namespace slate::archive::detail::filters {
 
 enum class Kind { X86, Arm, Armt, Arm64, Ppc, Sparc, Ia64, RiscV, Delta };
 
@@ -79,4 +79,4 @@ private:
     std::uint64_t cache_size_ = 1;
 };
 
-} // namespace raye::archive::detail::filters
+} // namespace slate::archive::detail::filters

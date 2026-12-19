@@ -11,7 +11,7 @@
 #include <map>
 #include <set>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -336,4 +336,4 @@ std::unique_ptr<ReaderImpl> open_iso(const OpenRequest &req)
     return std::make_unique<IsoReader>(req.source, req.detection.offset);
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

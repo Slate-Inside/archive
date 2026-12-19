@@ -3,8 +3,8 @@
 // a short or lying header throws Corrupt/Truncated, never reads past the end.
 #pragma once
 
-#include <raye/archive/error.h>
-#include <raye/archive/io.h>
+#include <slate/archive/error.h>
+#include <slate/archive/io.h>
 
 #include <cstdint>
 #include <cstring>
@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 inline std::uint16_t le16(const std::uint8_t *p) { return std::uint16_t(p[0] | p[1] << 8); }
 inline std::uint32_t le32(const std::uint8_t *p) {
@@ -81,4 +81,4 @@ private:
 // 10 KiB file is an attack, not an archive).
 void check_alloc(std::uint64_t wanted, std::uint64_t archive_size, std::uint64_t slack = 64 << 20);
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

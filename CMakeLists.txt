@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
-project(raye-archive VERSION 0.5 LANGUAGES CXX)
+project(slate-archive VERSION 0.5 LANGUAGES CXX)
 
-set(RAYE_ARCHIVE_VERSION_STRING "0.5~beta1")
+set(SLATE_ARCHIVE_VERSION_STRING "0.5~beta1")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -10,10 +10,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 include(GNUInstallDirs)
 
 option(BUILD_TESTING "Build the tests" ON)
-option(RAYE_ARCHIVE_SANITIZE "Build with AddressSanitizer and UBSan" OFF)
-option(RAYE_ARCHIVE_FUZZ "Build libFuzzer targets (clang only)" OFF)
+option(SLATE_ARCHIVE_SANITIZE "Build with AddressSanitizer and UBSan" OFF)
+option(SLATE_ARCHIVE_FUZZ "Build libFuzzer targets (clang only)" OFF)
 
-if(RAYE_ARCHIVE_SANITIZE)
+if(SLATE_ARCHIVE_SANITIZE)
     add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined)
     add_link_options(-fsanitize=address,undefined)
 endif()
@@ -28,7 +28,7 @@ pkg_check_modules(ZSTD REQUIRED IMPORTED_TARGET libzstd)
 pkg_check_modules(LZ4 REQUIRED IMPORTED_TARGET liblz4)
 pkg_check_modules(BROTLI REQUIRED IMPORTED_TARGET libbrotlienc libbrotlidec)
 
-add_library(raye-archive SHARED
+add_library(slate-archive SHARED
     src/core/archive.cpp
     src/core/blake2sp.cpp
     src/core/checksum.cpp
@@ -48,36 +48,36 @@ foreach(fmt zip 7z rar tar other)
     add_subdirectory(src/formats/${fmt})
 endforeach()
 
-set_target_properties(raye-archive PROPERTIES
+set_target_properties(slate-archive PROPERTIES
     VERSION ${PROJECT_VERSION}
     SOVERSION 0
-    OUTPUT_NAME raye-archive)
-target_compile_definitions(raye-archive PRIVATE RAYE_ARCHIVE_VERSION="${RAYE_ARCHIVE_VERSION_STRING}")
+    OUTPUT_NAME slate-archive)
+target_compile_definitions(slate-archive PRIVATE SLATE_ARCHIVE_VERSION="${SLATE_ARCHIVE_VERSION_STRING}")
 # Symbols stay visible: the tests reach detail:: (codecs, extractor). Only
-# include/raye is installed, so detail is not part of the public API.
-target_include_directories(raye-archive
+# include/slate is installed, so detail is not part of the public API.
+target_include_directories(slate-archive
     PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_compile_options(raye-archive PRIVATE -Wall -Wextra -Wno-unused-parameter)
-target_link_libraries(raye-archive PRIVATE
+target_compile_options(slate-archive PRIVATE -Wall -Wextra -Wno-unused-parameter)
+target_link_libraries(slate-archive PRIVATE
     ZLIB::ZLIB BZip2::BZip2 OpenSSL::Crypto Threads::Threads
     PkgConfig::LZMA PkgConfig::ZSTD PkgConfig::LZ4 PkgConfig::BROTLI)
 
-add_executable(raye-archive-cli tools/raye-archive.cpp)
-set_target_properties(raye-archive-cli PROPERTIES OUTPUT_NAME raye-archive)
-target_link_libraries(raye-archive-cli PRIVATE raye-archive)
+add_executable(slate-archive-cli tools/slate-archive.cpp)
+set_target_properties(slate-archive-cli PROPERTIES OUTPUT_NAME slate-archive)
+target_link_libraries(slate-archive-cli PRIVATE slate-archive)
 
-install(TARGETS raye-archive LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
-install(TARGETS raye-archive-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(DIRECTORY include/raye DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-configure_file(raye-archive.pc.in raye-archive.pc @ONLY)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/raye-archive.pc DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
+install(TARGETS slate-archive LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+install(TARGETS slate-archive-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(DIRECTORY include/slate DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+configure_file(slate-archive.pc.in slate-archive.pc @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/slate-archive.pc DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
 
 if(BUILD_TESTING)
     enable_testing()
     add_subdirectory(tests)
 endif()
 
-if(RAYE_ARCHIVE_FUZZ)
+if(SLATE_ARCHIVE_FUZZ)
     add_subdirectory(fuzz)
 endif()

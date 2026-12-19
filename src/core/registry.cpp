@@ -8,7 +8,7 @@
 #include <cstring>
 #include <mutex>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 std::vector<std::unique_ptr<Driver>> &table()
@@ -68,4 +68,4 @@ bool name_ends_with(std::string_view name, std::string_view suffix)
     return true;
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

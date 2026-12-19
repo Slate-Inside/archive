@@ -42,8 +42,8 @@ add() { # file format [password]
 }
 
 zip -qry -X basic.zip basic && add basic.zip zip
-zip -qry -X -P raye basic-zipcrypto.zip basic && add basic-zipcrypto.zip zip raye
-7z a -bd -bso0 -tzip -mem=AES256 -praye basic-aes.zip basic && add basic-aes.zip zip raye
+zip -qry -X -P slate basic-zipcrypto.zip basic && add basic-zipcrypto.zip zip slate
+7z a -bd -bso0 -tzip -mem=AES256 -pslate basic-aes.zip basic && add basic-aes.zip zip slate
 7z a -bd -bso0 -tzip -mm=Deflate64 basic-deflate64.zip basic && add basic-deflate64.zip zip
 7z a -bd -bso0 -tzip -mm=LZMA basic-lzma.zip basic && add basic-lzma.zip zip
 7z a -bd -bso0 -tzip -mm=BZip2 basic-bzip2.zip basic && add basic-bzip2.zip zip
@@ -53,8 +53,8 @@ zip -qry -X -P raye basic-zipcrypto.zip basic && add basic-zipcrypto.zip zip ray
 7z a -bd -bso0 -t7z -m0=bzip2 basic-bzip2.7z basic && add basic-bzip2.7z 7z
 7z a -bd -bso0 -t7z -m0=deflate basic-deflate.7z basic && add basic-deflate.7z 7z
 7z a -bd -bso0 -t7z -mf=BCJ2 -m0=lzma basic-bcj2.7z basic && add basic-bcj2.7z 7z
-7z a -bd -bso0 -t7z -praye -mhe=on basic-encrypted-names.7z basic && add basic-encrypted-names.7z 7z raye
-7z a -bd -bso0 -t7z -praye basic-encrypted.7z basic && add basic-encrypted.7z 7z raye
+7z a -bd -bso0 -t7z -pslate -mhe=on basic-encrypted-names.7z basic && add basic-encrypted-names.7z 7z slate
+7z a -bd -bso0 -t7z -pslate basic-encrypted.7z basic && add basic-encrypted.7z 7z slate
 bsdtar --format ustar -cf basic.tar basic && add basic.tar tar
 bsdtar --format pax -cf basic-pax.tar basic && add basic-pax.tar tar
 bsdtar --format gnutar -cf basic-gnu.tar basic && add basic-gnu.tar tar

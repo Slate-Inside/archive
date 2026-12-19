@@ -2,7 +2,7 @@
 // Writing entries to disk without ever leaving the destination folder.
 #pragma once
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include <filesystem>
 #include <memory>
@@ -11,7 +11,7 @@
 #include <string_view>
 #include <vector>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 class Context;
 
@@ -56,4 +56,4 @@ private:
     std::unique_ptr<Impl> d_;
 };
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

@@ -9,7 +9,7 @@
 #include "../zip/zip.h"
 #include "../../core/crypto.h"
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
 #include <algorithm>
 #include <cstring>
@@ -18,7 +18,7 @@
 #include <tuple>
 
 
-namespace raye::archive::detail::sevenz {
+namespace slate::archive::detail::sevenz {
 
 namespace {
 
@@ -450,4 +450,4 @@ std::unique_ptr<Pull> open_folder(const FolderInput &in)
     return b.out_stream(f.main_out(), 0);
 }
 
-} // namespace raye::archive::detail::sevenz
+} // namespace slate::archive::detail::sevenz

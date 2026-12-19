@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace raye::archive::detail::zip {
+namespace slate::archive::detail::zip {
 
 inline constexpr std::uint32_t kLocalSig = 0x04034b50;
 inline constexpr std::uint32_t kCentralSig = 0x02014b50;
@@ -162,4 +162,4 @@ std::unique_ptr<Coder> make_deflate64_decoder();
 // Set by tests: every new entry gets ZIP64 fields even when small.
 extern bool g_force_zip64;
 
-} // namespace raye::archive::detail::zip
+} // namespace slate::archive::detail::zip

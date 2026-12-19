@@ -10,14 +10,14 @@
 #include "formats/7z/ppmd.h"
 #include "formats/7z/sevenz.h"
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include <fstream>
 #include <random>
 #include <unistd.h>
 
-using namespace raye::archive;
-using namespace raye::archive::detail;
+using namespace slate::archive;
+using namespace slate::archive::detail;
 namespace fs = std::filesystem;
 
 static fs::path g_fixtures;
@@ -137,7 +137,7 @@ TEST(ppmd_round_trip)
 {
     std::string text;
     std::mt19937 rng(1);
-    const char *words[] = {"raye ", "archive ", "solid ", "block ", "the ", "of ", "7z ", "\n"};
+    const char *words[] = {"slate ", "archive ", "solid ", "block ", "the ", "of ", "7z ", "\n"};
     while (text.size() < 400000) text += words[rng() % 8];
     std::vector<std::uint8_t> bin(200000);
     for (auto &b : bin) b = std::uint8_t(rng());
@@ -159,7 +159,7 @@ TEST(ppmd_round_trip)
 
 static std::vector<std::uint8_t> lzma2_raw(const std::vector<std::uint8_t> &data, std::uint8_t *props)
 {
-    using namespace raye::archive::detail;
+    using namespace slate::archive::detail;
     CodecParams p;
     p.level = 1;
     p.dictionary = 1 << 20;
@@ -181,7 +181,7 @@ static std::vector<std::uint8_t> lzma2_raw(const std::vector<std::uint8_t> &data
 // starts with a dictionary reset.
 TEST(lzma2_pieces_in_parallel)
 {
-    namespace sz = raye::archive::detail::sevenz;
+    namespace sz = slate::archive::detail::sevenz;
     const auto a = code_like(9 << 20, 3), b = code_like(10 << 20, 4);
     std::uint8_t pa = 0, pb = 0;
     auto ea = lzma2_raw(a, &pa), eb = lzma2_raw(b, &pb);
@@ -190,7 +190,7 @@ TEST(lzma2_pieces_in_parallel)
     ea.insert(ea.end(), eb.begin(), eb.end());
     std::vector<std::uint8_t> want(a);
     want.insert(want.end(), b.begin(), b.end());
-    auto src = raye::archive::memory_source(ea);
+    auto src = slate::archive::memory_source(ea);
 
     CHECK(!sz::open_lzma2_parallel(*src, 0, ea.size(), pa, want.size(), 1));
     CHECK(!sz::open_lzma2_parallel(*src, 0, ea.size(), pa, want.size() + 1, 4));
@@ -233,7 +233,7 @@ TEST(passwords)
         oo.password = "wrong";
         oo.callbacks.password = [&](const PasswordRequest &) -> std::optional<std::string> {
             ++asked;
-            return std::string("raye");
+            return std::string("slate");
         };
         auto a = Archive::open(p, oo);
         Callbacks cb;
@@ -260,10 +260,10 @@ TEST(damaged_archives_fail_cleanly)
             ++total;
             try {
                 OpenOptions oo;
-                oo.password = "raye";
+                oo.password = "slate";
                 auto a = Archive::open(std::shared_ptr<Source>(memory_source(std::move(v), name)), oo);
                 ExtractOptions eo;
-                eo.password = "raye";
+                eo.password = "slate";
                 auto r = a.test(eo);
                 if (!r.ok()) ++errors;
             } catch (const Error &) {

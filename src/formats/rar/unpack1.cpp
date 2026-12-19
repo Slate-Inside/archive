@@ -3,7 +3,7 @@
 // move-to-front style symbol tables instead of stored Huffman tables.
 #include "rar.h"
 
-namespace raye::archive::detail::rar {
+namespace slate::archive::detail::rar {
 
 namespace {
 
@@ -372,4 +372,4 @@ std::unique_ptr<Decoder> make_rar1_decoder(std::uint64_t window)
     return std::make_unique<Rar1>(window);
 }
 
-} // namespace raye::archive::detail::rar
+} // namespace slate::archive::detail::rar

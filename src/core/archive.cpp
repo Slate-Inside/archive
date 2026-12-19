@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include "context.h"
 #include "driver.h"
@@ -12,16 +12,16 @@
 #include <numeric>
 #include <set>
 
-#ifndef RAYE_ARCHIVE_VERSION
-#define RAYE_ARCHIVE_VERSION "0.5~beta1"
+#ifndef SLATE_ARCHIVE_VERSION
+#define SLATE_ARCHIVE_VERSION "0.5~beta1"
 #endif
 
-namespace raye::archive {
+namespace slate::archive {
 
 namespace fs = std::filesystem;
 using namespace detail;
 
-const char *version() noexcept { return RAYE_ARCHIVE_VERSION; }
+const char *version() noexcept { return SLATE_ARCHIVE_VERSION; }
 
 struct Archive::State {
     std::shared_ptr<Source> source;
@@ -51,7 +51,7 @@ Archive::State &open_into(Archive::State &s, std::shared_ptr<Source> src, std::v
         det.score = 100;
     } else {
         det = detect(*s.source, fs::path(s.name).filename().string());
-        if (det.format == Format::Unknown) fail(ErrorCode::UnknownFormat, "this file is not an archive Raye can open", s.name);
+        if (det.format == Format::Unknown) fail(ErrorCode::UnknownFormat, "this file is not an archive Slate can open", s.name);
     }
     const Driver *d = driver_for(det.format);
     if (!d) fail(ErrorCode::UnknownFormat, "no reader for this format", s.name);
@@ -356,4 +356,4 @@ void update(const fs::path &a, const std::vector<InputItem> &i, const WriteOptio
 void sync(const fs::path &a, const std::vector<InputItem> &i, const WriteOptions &o, const Callbacks &c) { run(Op::Sync, a, i, {}, o, c); }
 void remove(const fs::path &a, const std::vector<std::string> &p, const WriteOptions &o, const Callbacks &c) { run(Op::Remove, a, {}, p, o, c); }
 
-} // namespace raye::archive
+} // namespace slate::archive

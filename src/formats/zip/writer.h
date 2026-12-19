@@ -3,9 +3,9 @@
 
 #include "zip.h"
 
-namespace raye::archive::detail::zip {
+namespace slate::archive::detail::zip {
 
 inline constexpr bool writer_ready = true;
 std::unique_ptr<WriterImpl> make_writer();
 
-} // namespace raye::archive::detail::zip
+} // namespace slate::archive::detail::zip

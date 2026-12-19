@@ -6,7 +6,7 @@
 #include <functional>
 #include <memory>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 struct TarItem;
 
@@ -60,4 +60,4 @@ private:
     Format f_;
 };
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

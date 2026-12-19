@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "crypto.h"
 
-#include <raye/archive/error.h>
+#include <slate/archive/error.h>
 
 #include <openssl/crypto.h>
 #include <openssl/evp.h>
@@ -11,7 +11,7 @@
 
 #include <string>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 const EVP_MD *md(Hash h) { return h == Hash::Sha1 ? EVP_sha1() : EVP_sha256(); }
@@ -126,4 +126,4 @@ void random_bytes(std::span<std::uint8_t> out)
 
 void secure_wipe(void *p, std::size_t n) { OPENSSL_cleanse(p, n); }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

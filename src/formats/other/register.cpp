@@ -7,7 +7,7 @@
 
 using namespace std::literals;
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -108,4 +108,4 @@ void register_other_formats()
     register_driver(std::make_unique<OtherDriver>(Format::Lzh, std::vector<std::string>{".lzh", ".lha"}, probe_lzh));
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

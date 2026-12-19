@@ -2,15 +2,15 @@
 // ZIP reader only (force_format), plus the Deflate64 decoder on raw bytes.
 #include "formats/zip/zip.h"
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
-using namespace raye::archive;
+using namespace slate::archive;
 
 extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t size)
 {
     try {
         OpenOptions oo;
-        oo.password = "raye";
+        oo.password = "slate";
         oo.force_format = Format::Zip;
         auto a = Archive::open(memory_source(std::vector<std::uint8_t>(data, data + size), "fuzz.zip"), oo);
         ExtractOptions eo;

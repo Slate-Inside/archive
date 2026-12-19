@@ -9,7 +9,7 @@
 
 using namespace std::literals;
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 namespace {
 
@@ -103,4 +103,4 @@ void register_tar_formats()
     register_driver(std::make_unique<StreamDriver>(Format::Compress, "\x1f\x9d"sv, std::vector<std::string>{".Z", ".taz"}));
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

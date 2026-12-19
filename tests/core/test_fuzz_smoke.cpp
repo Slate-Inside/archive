@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Mutation fuzzer over the fixtures: flipped bits, cut tails, inserted and
-// repeated bytes. Anything but a raye::archive::Error (or a sanitizer
-// report, in the sanitizer build) is a failure. Runs RAYE_FUZZ_SECONDS (5).
-#include <raye/archive/archive.h>
+// repeated bytes. Anything but a slate::archive::Error (or a sanitizer
+// report, in the sanitizer build) is a failure. Runs SLATE_FUZZ_SECONDS (5).
+#include <slate/archive/archive.h>
 
 #include <chrono>
 #include <cstdio>
@@ -10,7 +10,7 @@
 #include <fstream>
 #include <random>
 
-using namespace raye::archive;
+using namespace slate::archive;
 namespace fs = std::filesystem;
 
 static void one(std::vector<std::uint8_t> data)
@@ -38,7 +38,7 @@ static void one(std::vector<std::uint8_t> data)
 int main(int argc, char **argv)
 {
     const fs::path dir = argc > 1 ? argv[1] : "tests/fixtures";
-    const char *secs_env = std::getenv("RAYE_FUZZ_SECONDS");
+    const char *secs_env = std::getenv("SLATE_FUZZ_SECONDS");
     const double secs = secs_env ? std::atof(secs_env) : 5.0;
     std::vector<std::vector<std::uint8_t>> seeds;
     for (auto &e : fs::directory_iterator(dir)) {

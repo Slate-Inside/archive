@@ -2,14 +2,14 @@
 #include "../../check.h"
 #include "../../tree.h"
 
-#include <raye/archive/archive.h>
+#include <slate/archive/archive.h>
 
 #include <cstring>
 #include <fstream>
 #include <random>
 #include <unistd.h>
 
-using namespace raye::archive;
+using namespace slate::archive;
 namespace fs = std::filesystem;
 
 namespace {
@@ -33,7 +33,7 @@ std::shared_ptr<Source> unpack(const char *name)
 
 fs::path temp_dir(const std::string &tag)
 {
-    fs::path p = fs::temp_directory_path() / ("raye-other-" + std::to_string(::getpid()) + "-" + tag);
+    fs::path p = fs::temp_directory_path() / ("slate-other-" + std::to_string(::getpid()) + "-" + tag);
     fs::remove_all(p);
     fs::create_directories(p);
     return p;

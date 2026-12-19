@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Measure raye-archive against 7-Zip and unrar on a fixed corpus.
+"""Measure slate-archive against 7-Zip and unrar on a fixed corpus.
 
-  bench.py --raye build/raye-archive [--corpus DIR] [--rar DIR] [--out results.md]
+  bench.py --slate build/slate-archive [--corpus DIR] [--rar DIR] [--out results.md]
 
 --rar DIR adds test and extract times of every .rar in DIR against unrar
 (archives without a password; RAR is never written here).
@@ -60,13 +60,13 @@ def du(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--raye", required=True)
+    ap.add_argument("--slate", required=True)
     ap.add_argument("--corpus")
     ap.add_argument("--rar")
     ap.add_argument("--out")
     ap.add_argument("--threads", type=int, default=os.cpu_count())
     a = ap.parse_args()
-    work = tempfile.mkdtemp(prefix="raye-bench-")
+    work = tempfile.mkdtemp(prefix="slate-bench-")
     corpus = a.corpus or os.path.join(work, "corpus")
     if not a.corpus:
         subprocess.check_call([sys.executable, os.path.join(HERE, "..", "tests", "corpus", "make-corpus.py"), corpus])
@@ -75,8 +75,8 @@ def main():
     t = str(a.threads)
     cases = []
     for fmt, lvl in (("7z", 5), ("7z", 9), ("zip", 5), ("tar.zst", 5), ("tar.xz", 6)):
-        out = os.path.join(work, f"raye-{lvl}.{fmt}")
-        cases.append(("raye", f"{fmt} -mx{lvl}", [a.raye, "a", "-mx", str(lvl), "-mt", t, out, corpus], out))
+        out = os.path.join(work, f"slate-{lvl}.{fmt}")
+        cases.append(("slate", f"{fmt} -mx{lvl}", [a.slate, "a", "-mx", str(lvl), "-mt", t, out, corpus], out))
         if sevenz and fmt in ("7z", "zip"):
             out7 = os.path.join(work, f"7z-{lvl}.{fmt}")
             cases.append(("7-Zip", f"{fmt} -mx{lvl}", [sevenz, "a", "-bd", "-snl", f"-mx={lvl}", f"-mmt={t}", out7, corpus], out7))
@@ -90,15 +90,15 @@ def main():
         rows.append((tool, "create " + what, f"{wall:.2f}", f"{cpu:.2f}", f"{rss}", f"{size}", f"{raw / max(size, 1):.2f}"))
         dest = os.path.join(work, "x-" + os.path.basename(out))
         os.makedirs(dest)
-        xcmd = [a.raye, "x", "-y", "-o", dest, out] if tool == "raye" else [sevenz, "x", "-bd", "-y", "-snld", f"-o{dest}", out]
+        xcmd = [a.slate, "x", "-y", "-o", dest, out] if tool == "slate" else [sevenz, "x", "-bd", "-y", "-snld", f"-o{dest}", out]
         rc, wall, cpu, rss, err = run(xcmd)
         rows.append((tool, "extract " + what, f"{wall:.2f}" if rc == 0 else "failed", f"{cpu:.2f}", f"{rss}", "", ""))
         shutil.rmtree(dest, ignore_errors=True)
         if tool == "7-Zip":
             # the same 7-Zip archive, opened by us
             os.makedirs(dest)
-            rc, wall, cpu, rss, err = run([a.raye, "x", "-y", "-o", dest, out])
-            rows.append(("raye", "extract 7-Zip's " + what, f"{wall:.2f}" if rc == 0 else "failed", f"{cpu:.2f}", f"{rss}", "", ""))
+            rc, wall, cpu, rss, err = run([a.slate, "x", "-y", "-o", dest, out])
+            rows.append(("slate", "extract 7-Zip's " + what, f"{wall:.2f}" if rc == 0 else "failed", f"{cpu:.2f}", f"{rss}", "", ""))
             shutil.rmtree(dest, ignore_errors=True)
     unrar = shutil.which("unrar")
     if a.rar:
@@ -106,7 +106,7 @@ def main():
             if not name.endswith(".rar"):
                 continue
             rar = os.path.join(a.rar, name)
-            tools = [("raye", [a.raye, "t", rar], lambda d: [a.raye, "x", "-y", "-o", d, rar])]
+            tools = [("slate", [a.slate, "t", rar], lambda d: [a.slate, "x", "-y", "-o", d, rar])]
             if unrar:
                 tools.append(("unrar", [unrar, "t", "-idq", rar], lambda d: [unrar, "x", "-idq", "-o+", rar, d + "/"]))
             for tool, tcmd, xcmd in tools:

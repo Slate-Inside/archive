@@ -9,7 +9,7 @@
 #include <iconv.h>
 #include <zlib.h>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 
 void for_each_entry(const std::vector<Entry> &all, const std::vector<std::size_t> &indexes, Context &ctx, bool ordered,
                     const std::function<void(std::size_t)> &one)
@@ -262,4 +262,4 @@ std::unique_ptr<ReaderImpl> open_ar(const OpenRequest &req)
     return std::make_unique<ArReader>(req.source, req.detection.offset);
 }
 
-} // namespace raye::archive::detail
+} // namespace slate::archive::detail

@@ -4,18 +4,18 @@
 
 #include "sevenz.h"
 
-#include <raye/archive/io.h>
+#include <slate/archive/io.h>
 
 #include <array>
 #include <memory>
 #include <span>
 #include <string>
 
-namespace raye::archive::detail {
+namespace slate::archive::detail {
 class Context;
 }
 
-namespace raye::archive::detail::sevenz {
+namespace slate::archive::detail::sevenz {
 
 class Pull {
 public:
@@ -50,4 +50,4 @@ std::unique_ptr<Pull> open_folder(const FolderInput &in);
 // True if every coder of the folder is something we can decode.
 std::string unsupported_coder(const Folder &f);
 
-} // namespace raye::archive::detail::sevenz
+} // namespace slate::archive::detail::sevenz

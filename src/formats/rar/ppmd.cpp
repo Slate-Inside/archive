@@ -4,7 +4,7 @@
 // happen at the same symbol as in the encoder.
 #include "ppmd.h"
 
-namespace raye::archive::detail::rar {
+namespace slate::archive::detail::rar {
 
 namespace {
 
@@ -690,4 +690,4 @@ int Ppmd::decode_char()
     return symbol;
 }
 
-} // namespace raye::archive::detail::rar
+} // namespace slate::archive::detail::rar

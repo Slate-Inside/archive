@@ -8,7 +8,7 @@
 #include <string_view>
 #include <vector>
 
-namespace raye::archive {
+namespace slate::archive {
 
 class Source;
 
@@ -42,7 +42,7 @@ enum class Format : std::uint16_t {
 const char *format_name(Format f) noexcept;
 // Parse a name from format_name() or a common alias ("7zip", "tgz"); nullopt if unknown.
 std::optional<Format> format_from_name(std::string_view name) noexcept;
-// True if Raye can create archives of this format (never for RAR).
+// True if Slate can create archives of this format (never for RAR).
 bool format_can_write(Format f) noexcept;
 
 struct Detection {
@@ -71,4 +71,4 @@ struct VolumeSet {
 };
 VolumeSet find_volumes(const std::filesystem::path &any_volume);
 
-} // namespace raye::archive
+} // namespace slate::archive
