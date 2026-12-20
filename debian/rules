@@ -10,7 +10,7 @@ export SLATE_ARCHIVE_EXPECT_READY = zip,7z,rar,rar5,tar,gz,bz2,xz,lzma,zst,lz4,l
 	dh $@ --buildsystem=cmake
 
 override_dh_auto_configure:
-	dh_auto_configure -- -DBUILD_TESTING=ON
+	dh_auto_configure -- -DBUILD_TESTING=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON)
 
 override_dh_auto_test:
 	dh_auto_test -- ARGS+="-L slate --output-on-failure"
