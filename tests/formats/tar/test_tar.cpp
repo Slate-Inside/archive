@@ -34,7 +34,7 @@ fs::path temp_dir(const std::string &tag)
 std::vector<std::uint8_t> text_bytes(std::size_t n, unsigned seed)
 {
     std::mt19937 r(seed);
-    static const char *words[] = {"archive", "slate", "window", "folder", "tar", "stream", "block", "zero", "the", "of"};
+    static const char *words[] = {"archive", "raye", "window", "folder", "tar", "stream", "block", "zero", "the", "of"};
     std::vector<std::uint8_t> v;
     v.reserve(n);
     while (v.size() < n) {

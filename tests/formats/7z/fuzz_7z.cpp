@@ -13,7 +13,7 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t *data, std::size_t size
     std::shared_ptr<Source> src = memory_source(std::vector<std::uint8_t>(data, data + size), "fuzz.7z");
     try {
         OpenOptions oo;
-        oo.password = "slate";
+        oo.password = "raye";
         oo.force_format = Format::SevenZip;
         auto a = Archive::open(src, oo);
         ExtractOptions eo;

@@ -105,11 +105,11 @@ TEST(passwords)
         // The callback is asked again after a wrong answer.
         int asked = 0;
         Callbacks cb;
-        cb.password = [&](const PasswordRequest &) -> std::optional<std::string> { return ++asked == 1 ? "nope" : "slate"; };
+        cb.password = [&](const PasswordRequest &) -> std::optional<std::string> { return ++asked == 1 ? "nope" : "raye"; };
         const fs::path out = scratch("cbpw");
         a.extract_all(out, {}, cb);
         CHECK_EQ(asked, 2);
-        auto r = Archive::open(g_dir / name, OpenOptions{std::string("slate"), {}, {}}).test();
+        auto r = Archive::open(g_dir / name, OpenOptions{std::string("raye"), {}, {}}).test();
         CHECK(r.ok());
         fs::remove_all(out);
     }
@@ -191,7 +191,7 @@ TEST(truncated_archives_never_crash)
         for (std::size_t cut = 0; cut < full.size(); cut += 1 + cut / 7) {
             std::vector<std::uint8_t> part(full.begin(), full.begin() + std::ptrdiff_t(cut));
             try {
-                auto a = open_bytes(part, "slate");
+                auto a = open_bytes(part, "raye");
                 (void)a.test();
             } catch (const Error &) {
             }
@@ -220,7 +220,7 @@ TEST(flipped_bytes_never_crash)
             auto b = full;
             for (int k = 0; k < 4; ++k) b[rng() % b.size()] ^= std::uint8_t(1u << (rng() % 8));
             try {
-                auto a = open_bytes(b, "slate");
+                auto a = open_bytes(b, "raye");
                 (void)a.test();
             } catch (const Error &) {
             }

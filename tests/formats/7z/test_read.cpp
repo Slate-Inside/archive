@@ -233,7 +233,7 @@ TEST(passwords)
         oo.password = "wrong";
         oo.callbacks.password = [&](const PasswordRequest &) -> std::optional<std::string> {
             ++asked;
-            return std::string("slate");
+            return std::string("raye");
         };
         auto a = Archive::open(p, oo);
         Callbacks cb;
@@ -260,10 +260,10 @@ TEST(damaged_archives_fail_cleanly)
             ++total;
             try {
                 OpenOptions oo;
-                oo.password = "slate";
+                oo.password = "raye";
                 auto a = Archive::open(std::shared_ptr<Source>(memory_source(std::move(v), name)), oo);
                 ExtractOptions eo;
-                eo.password = "slate";
+                eo.password = "raye";
                 auto r = a.test(eo);
                 if (!r.ok()) ++errors;
             } catch (const Error &) {
